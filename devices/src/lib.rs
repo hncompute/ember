@@ -1,13 +1,16 @@
-pub mod port_io;
-pub use port_io::PortIODeviceManager;
+mod bus;
+mod irqchip;
+mod serial;
 
-pub mod serial;
-pub use serial::{SerialDevice, SerialOut, setup_serial_device};
+pub use self::bus::Bus;
+pub use self::bus::BusDevice;
+pub use self::irqchip::KvmKernelIrqChip;
+pub use self::serial::SerialHardware;
+pub use self::serial::SerialParameters;
+pub use self::serial::SerialType;
 
-pub mod bus;
-pub use bus::{Bus, BusDevice};
+/// Think of this like a front desk for a busy worker (CPU) that notifies the worker when there is
+/// ready data.
+pub trait IrqChip: Send + Sync {}
 
-pub mod eventfd;
-pub use eventfd::EventFdTrigger;
-
-// TODO: mod pci/pcie for PCIe devices/PCI functions (GPU integration)
+pub trait IrqChipX8664: IrqChip {}

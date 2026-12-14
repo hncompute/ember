@@ -6,5 +6,6 @@ authors.workspace = true
 edition.workspace = true
 
 [dependencies]
+base.workspace = true
 remain.workspace = true
 serde.workspace = true
