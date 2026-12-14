@@ -1,14 +1,23 @@
 use base::Result;
 use base::SafeDescriptor;
+use base::ioctl_io_nr;
 use serde::Deserialize;
 use serde::Serialize;
 use serde_keyvalue::FromKeyValues;
 use std::arch::x86_64::CpuidResult;
 use std::path::PathBuf;
 
+pub mod kvm;
+pub use self::kvm::{Kvm, KvmVcpu, KvmVm};
+mod bindings;
+
+/// An index in the list of guest-mapped memory regions.
+pub type MemIdx = u32;
+
 #[cfg(target_arch = "x86_64")]
 pub mod x8664;
 
+use crate::bindings::KVMIO;
 #[cfg(target_arch = "x86_64")]
 pub use crate::x8664::*;
 
@@ -68,3 +77,40 @@ pub struct CpuId {
 pub struct CpuIds {
     pub cpu_id_entries: Vec<CpuId>,
 }
+
+/// A single row in the VM's interrupt routing table
+#[repr(C)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct IrqRoute {
+    /// Global System Interrupt number.
+    /// Devices don't talk directly to the interrupt controller. They signal an IRQ FD Event.
+    /// GSI N means pin N
+    pub gsi: u32,
+    /// Where that interrupt is delivered
+    pub source: IrqSource,
+}
+
+#[repr(C)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum IrqSource {
+    Irqchip {
+        chip: IrqSourceChip,
+        /// Interrupt lines. Think of this as doorbell button of each device, wired to the front desk.
+        pin: u32,
+    },
+}
+
+/// The source chip of an `IrqSource`
+#[repr(C)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum IrqSourceChip {
+    /// Legacy, for early boot
+    PicPrimary,
+    /// Legacy, chained to the primary
+    PicSecondary,
+    /// Modern
+    Ioapic,
+}
+
+ioctl_io_nr!(KVM_GET_API_VERSION, KVMIO, 0x00);
+ioctl_io_nr!(KVM_GET_VCPU_MMAP_SIZE, KVMIO, 0x04);

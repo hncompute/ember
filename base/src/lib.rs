@@ -1,5 +1,7 @@
-mod descriptor;
+pub mod descriptor;
 mod errno;
+mod ioctl;
+mod mmap;
 mod unix;
 
 use std::ffi::CString;
@@ -14,11 +16,13 @@ use libc::prctl;
 pub use log::debug;
 pub use log::error;
 
-use crate::descriptor::FromRawDescriptor;
+pub use crate::descriptor::FromRawDescriptor;
 pub use crate::descriptor::SafeDescriptor;
-use crate::errno::Error;
-use crate::errno::errno_result;
+pub use errno::Error;
 pub use errno::Result;
+pub use errno::errno_result;
+pub use ioctl::*;
+pub use mmap::{MappedRegion, MemoryMapping};
 
 /// Safe wrapper for PR_SET_NAME (operation on a thread)
 #[inline(always)]

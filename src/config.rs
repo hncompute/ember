@@ -17,6 +17,7 @@ use remain::sorted;
 use resources::AddressRange;
 use serde::{Deserialize, Serialize};
 use serde_keyvalue::FromKeyValues;
+use x8664::X8664Arch;
 
 const KVM_PATH: &str = "/dev/kvm";
 
@@ -256,8 +257,8 @@ fn run_kvm(
     let kvm = Kvm::new_with_path(device_path)
         .with_context(|| format!("failed to open KVM device {}", device_path.display()))?;
 
-    let arch_memory_layout =
-        Arch::arch_memory_layout(&components).context("failed to create arch memory layout")?;
+    let arch_memory_layout = X8664Arch::arch_memory_layout(&components)
+        .context("failed to create arch memory layout")?;
     let guest_mem = create_guest_memory(&cfg, &components, &arch_memory_layout, &kvm)?;
     let vm = Arc::new(KvmVm::new(&kvm, guest_mem).context("failed to create vm")?);
     let irq_chip: Arc<dyn IrqChipX8664> = match cfg.irq_chip.unwrap_or_default() {

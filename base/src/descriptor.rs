@@ -41,6 +41,21 @@ impl FromRawDescriptor for SafeDescriptor {
     }
 }
 
+impl AsRawDescriptor for SafeDescriptor {
+    fn as_raw_descriptor(&self) -> RawDescriptor {
+        self.descriptor
+    }
+}
+
+pub trait AsRawDescriptor {
+    /// Return the underlying raw descriptor without giving ownership.
+    /// Since the descriptor is still owned by the provider, we should not expect the descriptor to
+    /// remain longer than the immediate call of this method. Rather, we should only use this to
+    /// obtain a raw descriptor that is IMMEDIATELY passed to a system call.
+    /// Use SafeDescriptor to get a full ownership over a descriptor pointing to the same resource.
+    fn as_raw_descriptor(&self) -> RawDescriptor;
+}
+
 /// Wrapper for a `Serialize` value which will capture any descriptors exported by the value.
 /// NOTE: We pass in a lifetime parameter 'a for the wrapper's reference to the message and a type parameter for message.
 /// The wrapper borrows the message, and the reference must NOT outlive the message.

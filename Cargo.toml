@@ -26,6 +26,7 @@ hypervisor.workspace = true
 resources.workspace = true
 serde.workspace = true
 serde_keyvalue.workspace = true
+x8664.workspace = true
 
 [workspace]
 members = [

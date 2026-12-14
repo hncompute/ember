@@ -9,8 +9,6 @@ use thiserror::Error;
 /// A system error
 /// In Unix systems, retrieved from errno (man 3 errno), set by a libc
 /// function that returned an error.
-/// On Windows, retrieved from GetLastError, set by a Windows function
-/// that returned an error
 #[derive(Error, Serialize, Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
 #[serde(transparent)]
 pub struct Error(i32);

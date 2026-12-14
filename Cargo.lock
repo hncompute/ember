@@ -132,6 +132,7 @@ version = "0.1.0"
 dependencies = [
  "libc",
  "log",
+ "remain",
  "serde",
  "serde_json",
  "thiserror 2.0.21",
@@ -224,6 +225,7 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "argh",
+ "hypervisor",
  "log",
  "nix",
  "serde",
@@ -268,6 +270,7 @@ dependencies = [
  "vm-memory",
  "vm-superio",
  "vmm-sys-util",
+ "x8664",
 ]
 
 [[package]]
@@ -298,6 +301,7 @@ name = "hypervisor"
 version = "0.1.0"
 dependencies = [
  "base",
+ "libc",
  "memory",
  "serde",
  "serde_keyvalue",
@@ -383,6 +387,7 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 name = "memory"
 version = "0.1.0"
 dependencies = [
+ "base",
  "remain",
  "serde",
 ]
@@ -734,6 +739,8 @@ dependencies = [
  "anyhow",
  "arch",
  "base",
+ "devices",
+ "hypervisor",
  "memory",
  "remain",
  "resources",

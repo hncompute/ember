@@ -3,6 +3,8 @@ use std::io;
 use anyhow::Result;
 use arch::{MemoryRegionConfig, PciConfig, VmImage};
 use base::debug;
+use devices::{BusDevice, IrqChipX8664, SerialHardware, SerialParameters};
+use hypervisor::VmX8664;
 use memory::{GuestAddress, MemoryRegionOptions, MemoryRegionPurpose};
 use remain::sorted;
 use resources::AddressRange;
